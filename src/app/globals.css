@@ -1,10 +1,29 @@
 @import "tailwindcss";
 
-:root { color-scheme: dark; }
-* { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: #09090b; color: #e4e4e7; }
-button { font: inherit; }
-html { scroll-behavior: smooth; }
+:root {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #09090b;
+  color: #e4e4e7;
+}
+button {
+  font: inherit;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+/* Safe area for bottom nav */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
 
 /* Kanban scrolling */
 .kanban-board {
@@ -13,6 +32,7 @@ html { scroll-behavior: smooth; }
   overflow-x: auto;
   padding-bottom: 1rem;
   scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
 }
 
 .kanban-column {
@@ -22,29 +42,54 @@ html { scroll-behavior: smooth; }
   scroll-snap-align: start;
 }
 
-/* Drag indicator */
-.drag-handle {
-  cursor: grab;
-  opacity: 0.4;
-  transition: opacity 0.15s;
-}
-.drag-handle:hover { opacity: 0.8; }
-
 /* Card hover */
 .app-card {
-  transition: border-color 0.2s ease, transform 0.15s ease;
+  transition: border-color 0.2s ease, transform 0.15s ease,
+    background-color 0.2s ease;
 }
 .app-card:hover {
   border-color: #3f3f46;
   transform: translateY(-1px);
 }
+.app-card:active {
+  transform: scale(0.98);
+}
 
 /* Fade in */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-.animate-fade-in { animation: fadeIn 0.25s ease forwards; }
+.animate-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Staggered fade in */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+
+/* Slide up (for modals) */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slide-up {
+  animation: slideUp 0.25s ease forwards;
+}
 
 /* Modal backdrop */
 .modal-backdrop {
@@ -53,13 +98,60 @@ html { scroll-behavior: smooth; }
 
 /* Status pill animation */
 @keyframes pulse-border {
-  0%, 100% { border-color: rgba(16, 185, 129, 0.4); }
-  50% { border-color: rgba(16, 185, 129, 0.8); }
+  0%,
+  100% {
+    border-color: rgba(16, 185, 129, 0.4);
+  }
+  50% {
+    border-color: rgba(16, 185, 129, 0.8);
+  }
 }
-.pulse-offer { animation: pulse-border 2s ease infinite; }
+.pulse-offer {
+  animation: pulse-border 2s ease infinite;
+}
+
+/* Timeline connector */
+.timeline-line {
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #27272a, transparent);
+}
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Recharts overrides */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #27272a;
+}
+.recharts-text {
+  fill: #71717a;
+  font-size: 11px;
+}
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+  border-radius: 8px;
+}

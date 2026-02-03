@@ -25,6 +25,8 @@ export type Application = {
   tags: string[];
   priority: "high" | "medium" | "low";
   followUpDate?: string; // ISO date
+  resumeVersion?: string;
+  coverLetter?: string;
 };
 
 export type Contact = {
@@ -131,3 +133,13 @@ export const KANBAN_COLUMNS: ApplicationStatus[] = [
   "final",
   "offer",
 ];
+
+export const EVENT_ICONS: Record<TimelineEvent["type"], string> = {
+  applied: "📨",
+  email: "✉️",
+  call: "📞",
+  interview: "💼",
+  offer: "🎉",
+  rejection: "❌",
+  note: "📝",
+};
