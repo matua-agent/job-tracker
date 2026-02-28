@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useParams, useRouter } from "next/navigation";
+import Link from "next/link";
 import type { Application, ApplicationStatus, TimelineEvent } from "@/lib/types";
 import { STATUS_CONFIG, EVENT_ICONS } from "@/lib/types";
 import {
@@ -247,6 +248,37 @@ export default function ApplicationDetailPage() {
           </p>
         </div>
       )}
+
+      {/* AI Quick Actions */}
+      <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 mb-6">
+        <div className="flex items-center gap-2 mb-3">
+          <span className="text-sm">✨</span>
+          <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">AI Tools</span>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          <Link
+            href={`/ai?tab=cover-letter&company=${encodeURIComponent(app.company)}&role=${encodeURIComponent(app.role)}`}
+            className="flex flex-col items-center gap-1 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-2 py-3 text-center hover:bg-emerald-500/20 transition-colors"
+          >
+            <span className="text-lg">✉️</span>
+            <span className="text-[10px] font-medium text-emerald-300 leading-tight">Cover Letter</span>
+          </Link>
+          <Link
+            href={`/ai?tab=job-fit&company=${encodeURIComponent(app.company)}&role=${encodeURIComponent(app.role)}`}
+            className="flex flex-col items-center gap-1 rounded-xl border border-violet-500/30 bg-violet-500/10 px-2 py-3 text-center hover:bg-violet-500/20 transition-colors"
+          >
+            <span className="text-lg">🎯</span>
+            <span className="text-[10px] font-medium text-violet-300 leading-tight">Job Fit</span>
+          </Link>
+          <Link
+            href={`/ai?tab=interview-prep&company=${encodeURIComponent(app.company)}&role=${encodeURIComponent(app.role)}`}
+            className="flex flex-col items-center gap-1 rounded-xl border border-amber-500/30 bg-amber-500/10 px-2 py-3 text-center hover:bg-amber-500/20 transition-colors"
+          >
+            <span className="text-lg">🎙️</span>
+            <span className="text-[10px] font-medium text-amber-300 leading-tight">Interview Prep</span>
+          </Link>
+        </div>
+      </div>
 
       {/* Timeline */}
       <div className="mb-6 animate-fade-in stagger-3" style={{ opacity: 0 }}>
